@@ -17,3 +17,13 @@ services:
       retries: 5
     ports:
       - "5433:5432"
+  go_book_tutorial:
+    hostname: go_book_tutorial
+    image: ch3r3m1s1n1/go_book_tutorial:0.1.0
+    environment:
+      DB_URL: postgresql://USER_DB:PWD_DB@tutorial_db:5432/DB
+    restart: always
+    ports:
+      - "8081:8081"
+    depends_on:
+      - tutorial_db
